@@ -5,6 +5,7 @@ import { MedicalRecordsModule } from './medical-records/medical-records.module';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { postgresql } from 'apps/config/postgresql.config';
+import { EventsController } from './events/events.controller';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { postgresql } from 'apps/config/postgresql.config';
     }),
     TypeOrmModule.forRootAsync(postgresql),
     MedicalRecordsModule],
-  controllers: [EmrBcController],
+  controllers: [EmrBcController , EventsController],
   providers: [EmrBcService],
 })
 export class EmrBcModule { }

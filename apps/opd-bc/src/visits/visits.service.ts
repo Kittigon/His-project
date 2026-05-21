@@ -6,20 +6,37 @@ import { Repository } from 'typeorm';
 import { CreateVisitDto } from './dto/create-visit.dto';
 import { VisitEntity, VisitStatus } from './entities/visit.entity';
 
+import { ClientProxy } from '@nestjs/microservices';
+import { Inject } from '@nestjs/common';
+
 @Injectable()
 export class VisitsService {
   constructor(
     @InjectRepository(VisitEntity)
     private readonly visitRepository: Repository<VisitEntity>,
+
+    @Inject('HIS_SERVICE')
+    private client: ClientProxy,
   ) { }
 
-  create(createVisitDto: CreateVisitDto) {
+  async create(createVisitDto: CreateVisitDto) {
+
     const visit = this.visitRepository.create({
       ...createVisitDto,
       status: VisitStatus.OPEN,
     });
 
-    return this.visitRepository.save(visit);
+    const savedVisit = await this.visitRepository.save(visit);
+
+    await this.client.emit('visit.created', {
+      visitId: savedVisit.id,
+      patientId: savedVisit.patientId,
+      timestamp: new Date(),
+    });
+
+    console.log('EMIT visit.created');
+
+    return savedVisit;
   }
 
   findAll() {
@@ -40,6 +57,12 @@ export class VisitsService {
 
   async closeVisit(id: string) {
     const visit = await this.findOne(id);
+
+    console.log('CLOSE VISIT', visit.id);
+
+    if (visit.status === VisitStatus.CLOSED) {
+      return visit;
+    } 
 
     visit.status = VisitStatus.CLOSED;
 

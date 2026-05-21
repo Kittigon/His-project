@@ -10,13 +10,19 @@ import { Repository } from 'typeorm';
 import {
   InvoiceEntity,
   InvoiceStatus,
-} from './entities/invoice.entity';
+} from './entities/invoice.entity'; 
+
+import { ClientProxy } from '@nestjs/microservices';
+import { Inject } from '@nestjs/common';
 
 @Injectable()
 export class InvoicesService {
   constructor(
     @InjectRepository(InvoiceEntity)
     private readonly invoiceRepository: Repository<InvoiceEntity>,
+
+    @Inject('OPD_SERVICE')
+    private client: ClientProxy,
   ) { }
 
   async createInvoice(
@@ -62,7 +68,15 @@ export class InvoicesService {
 
     invoice.status = InvoiceStatus.PAID;
 
-    return this.invoiceRepository.save(invoice);
+    const updatedInvoice = await this.invoiceRepository.save(invoice);
+
+    await this.client.emit('invoice.paid', {
+      visitId: invoice.visitId,
+      invoiceId: invoice.id,
+      status: 'PAID',
+    });
+    console.log('EMIT invoice.paid');
+    return updatedInvoice;
   }
 
   async remove(id: string) {
