@@ -4,7 +4,7 @@ import { FinanceBcService } from './finance-bc.service';
 import { InvoiceModule } from './invoices/invoices.module';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { postgresql } from 'apps/config/postgresql.config';
+import { postgresql } from '../../../lib/common/src';
 import { EventsController } from './events/events.controller';
 
 @Module({

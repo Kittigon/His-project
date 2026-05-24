@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { EmrBcModule } from './emr-bc.module';
 import { ValidationPipe } from '@nestjs/common';
-import { getRmqOptions } from '../../config/rmq.config';
+import { getRmqOptions, setupSwagger } from '../../../lib/common/src';
 
 async function bootstrap() {
   const app = await NestFactory.create(EmrBcModule);
@@ -17,8 +17,11 @@ async function bootstrap() {
       transform: true,
     }),
   );
+  setupSwagger(app);
+
   await app.listen(process.env.port ?? 3001);
 
   console.log('EMR Service running on 3001');
+  console.log('Swagger docs available at http://localhost:3001/api/docs');
 }
 bootstrap();

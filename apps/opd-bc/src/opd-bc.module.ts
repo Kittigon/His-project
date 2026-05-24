@@ -5,9 +5,8 @@ import { PatientModule } from './patients/patients.module';
 import { VisitModule } from './visits/visits.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { postgresql } from 'apps/config/postgresql.config'
+import { postgresql, getRmqConfig } from '../../../lib/common/src';
 import { ClientsModule } from '@nestjs/microservices';
-import { getRmqConfig } from 'apps/config/rmq.config';
 import { EventsController } from './events/events.controller';
 
 @Module({

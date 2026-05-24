@@ -5,7 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { MedicalRecordEntity } from './entities/medical-record.entity';
 import { ClientsModule } from '@nestjs/microservices';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { getRmqConfig } from 'apps/config/rmq.config';
+import { getRmqConfig } from '../../../../lib/common/src';
 
 @Module({
   imports: [TypeOrmModule.forFeature([MedicalRecordEntity]),

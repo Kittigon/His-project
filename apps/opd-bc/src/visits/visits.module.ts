@@ -5,7 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { VisitEntity } from './entities/visit.entity';
 import { ClientsModule } from '@nestjs/microservices';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { getRmqConfig } from 'apps/config/rmq.config';
+import { getRmqConfig } from '../../../../lib/common/src';
 
 @Module({
   imports: [

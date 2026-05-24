@@ -4,7 +4,7 @@ import { EmrBcService } from './emr-bc.service';
 import { MedicalRecordModule } from './medical-records/medical-records.module';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { postgresql } from 'apps/config/postgresql.config';
+import { postgresql } from '../../../lib/common/src';
 import { EventsController } from './events/events.controller';
 
 @Module({
