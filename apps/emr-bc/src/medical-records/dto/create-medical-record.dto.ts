@@ -1,18 +1,22 @@
 import {
     IsNotEmpty,
+    IsNumber,
     IsUUID,
 } from 'class-validator';
 
-export class CreateMedicalRecordDto {
+export class CreateMedicalRecordDTO {
     @IsUUID()
-    visitId ! : string;
+    visit_id!: string;
 
     @IsNotEmpty()
-    diagnosis !: string;
+    diagnosis!: string;
 
     @IsNotEmpty()
-    treatmentNote !: string;
+    treatment_note!: string;
 
     @IsNotEmpty()
-    doctorId !: string;
+    doctor_id!: string;
+
+    @IsNumber()
+    treatment_cost!: number;
 }

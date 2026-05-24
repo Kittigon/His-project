@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 
 import { MedicalRecordsService } from './medical-records.service';
-import { CreateMedicalRecordDto } from './dto/create-medical-record.dto';
+import { CreateMedicalRecordDTO } from './dto/create-medical-record.dto';
 
 @Controller('medical-records')
 export class MedicalRecordsController {
@@ -17,10 +17,10 @@ export class MedicalRecordsController {
   @Post()
   create(
     @Body()
-    createMedicalRecordDto: CreateMedicalRecordDto,
+    createMedicalRecordDTO: CreateMedicalRecordDTO,
   ) {
     return this.medicalRecordsService.create(
-      createMedicalRecordDto,
+      createMedicalRecordDTO,
     );
   }
 

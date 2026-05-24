@@ -21,5 +21,6 @@ import { getRmqConfig } from 'apps/config/rmq.config';
   ],
   controllers: [InvoicesController],
   providers: [InvoicesService],
+  exports: [InvoicesService],
 })
-export class InvoicesModule { }
+export class InvoiceModule { }

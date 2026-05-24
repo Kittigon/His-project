@@ -16,7 +16,7 @@ import { ClientProxy } from '@nestjs/microservices';
 import { Inject } from '@nestjs/common';
 
 @Injectable()
-export class InvoicesService {
+export class InvoicesService { 
   constructor(
     @InjectRepository(InvoiceEntity)
     private readonly invoiceRepository: Repository<InvoiceEntity>,
@@ -30,8 +30,8 @@ export class InvoicesService {
     totalAmount: number,
   ) {
     const invoice = this.invoiceRepository.create({
-      visitId,
-      totalAmount,
+      visit_id: visitId,
+      total_amount: totalAmount,
       status: InvoiceStatus.PENDING,
     });
 
@@ -61,8 +61,7 @@ export class InvoicesService {
 
     if (invoice.status === InvoiceStatus.PAID) {
       return {
-        message: 'Invoice already paid',
-        invoice,
+        message: 'Invoice already paid'
       };
     }
 
@@ -71,7 +70,7 @@ export class InvoicesService {
     const updatedInvoice = await this.invoiceRepository.save(invoice);
 
     await this.client.emit('invoice.paid', {
-      visitId: invoice.visitId,
+      visitId: invoice.visit_id,
       invoiceId: invoice.id,
       status: 'PAID',
     });

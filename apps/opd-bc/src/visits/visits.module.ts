@@ -24,4 +24,4 @@ import { getRmqConfig } from 'apps/config/rmq.config';
   providers: [VisitsService],
   exports: [VisitsService],
 })
-export class VisitsModule {}
+export class VisitModule {}

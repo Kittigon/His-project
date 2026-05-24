@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { OpdBcController } from './opd-bc.controller';
 import { OpdBcService } from './opd-bc.service';
-import { PatientsModule } from './patients/patients.module';
-import { VisitsModule } from './visits/visits.module';
+import { PatientModule } from './patients/patients.module';
+import { VisitModule } from './visits/visits.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { postgresql } from 'apps/config/postgresql.config'
@@ -26,7 +26,7 @@ import { EventsController } from './events/events.controller';
       },
     ]),
     TypeOrmModule.forRootAsync(postgresql),
-    PatientsModule, VisitsModule],
+    PatientModule, VisitModule],
   controllers: [OpdBcController , EventsController],
   providers: [OpdBcService],
 })

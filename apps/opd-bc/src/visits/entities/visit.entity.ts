@@ -5,24 +5,24 @@ export enum VisitStatus {
     CLOSED = 'CLOSED',
 }
 
-@Entity('visit')
+@Entity('visits')
 export class VisitEntity {
     @PrimaryGeneratedColumn('uuid')
-    id !: string;
+    id!: string;
 
     @Column()
-    patientId !: string;
+    patient_id!: string;
 
     @Column({
         type: 'timestamptz',
         default: () => 'now()',
     })
-    visitDate !: Date;
+    visit_date!: Date;
 
     @Column({
         type: 'enum',
         enum: VisitStatus,
         default: VisitStatus.OPEN,
     })
-    status !: VisitStatus;
+    status!: VisitStatus;
 }

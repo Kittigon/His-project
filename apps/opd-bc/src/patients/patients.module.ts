@@ -9,4 +9,4 @@ import { PatientEntity } from './entities/patient.entity';
   controllers: [PatientsController],
   providers: [PatientsService],
 })
-export class PatientsModule {}
+export class PatientModule {}

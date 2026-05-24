@@ -2,22 +2,27 @@ import {
     Entity,
     PrimaryGeneratedColumn,
     Column,
+    Index,
 } from 'typeorm';
 
-@Entity('medical_record')
+@Entity('medical_records')
+@Index('uq_medical_records_visit_id', ['visit_id'], { unique: true })
 export class MedicalRecordEntity {
     @PrimaryGeneratedColumn('uuid')
-    id !: string;
-
-    @Column({unique: true})
-    visitId !: string;
-
-    @Column('text')
-    diagnosis !: string;
-
-    @Column('text')
-    treatmentNote !: string;
+    id!: string;
 
     @Column()
-    doctorId !: string;
+    visit_id!: string;
+
+    @Column('text')
+    diagnosis!: string;
+
+    @Column('text')
+    treatment_note!: string;
+
+    @Column()
+    doctor_id!: string;
+
+    @Column('decimal')
+    treatment_cost!: number;
 }

@@ -3,10 +3,10 @@ import {
     IsNumber,
 } from 'class-validator';
 
-export class CreateInvoiceDto {
+export class CreateInvoiceDTO {
     @IsUUID()
-    visitId !: string;
+    visit_id!: string;
 
     @IsNumber()
-    totalAmount !: number;
+    total_amount!: number;
 }

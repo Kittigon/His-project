@@ -2,8 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { CreatePatientDto } from './dto/create-patient.dto';
-import { UpdatePatientDto } from './dto/update-patient.dto';
+import { CreatePatientDTO } from './dto/create-patient.dto';
+import { UpdatePatientDTO } from './dto/update-patient.dto';
 import { PatientEntity } from './entities/patient.entity';
 
 
@@ -14,8 +14,8 @@ export class PatientsService {
     private readonly patientRepository: Repository<PatientEntity>,
   ) { }
 
-  create(createPatientDto: CreatePatientDto) {
-    const patient = this.patientRepository.create(createPatientDto);
+  create(createPatientDTO: CreatePatientDTO) {
+    const patient = this.patientRepository.create(createPatientDTO);
 
     return this.patientRepository.save(patient);
   }
@@ -36,10 +36,10 @@ export class PatientsService {
     return patient;
   }
 
-  async update(id: string, updatePatientDto: UpdatePatientDto) {
+  async update(id: string, updatePatientDTO: UpdatePatientDTO) {
     await this.findOne(id);
 
-    await this.patientRepository.update(id, updatePatientDto);
+    await this.patientRepository.update(id, updatePatientDTO);
 
     return this.findOne(id);
   }

@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { EmrBcController } from './emr-bc.controller';
 import { EmrBcService } from './emr-bc.service';
-import { MedicalRecordsModule } from './medical-records/medical-records.module';
+import { MedicalRecordModule } from './medical-records/medical-records.module';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { postgresql } from 'apps/config/postgresql.config';
@@ -14,7 +14,7 @@ import { EventsController } from './events/events.controller';
       isGlobal: true,
     }),
     TypeOrmModule.forRootAsync(postgresql),
-    MedicalRecordsModule],
+    MedicalRecordModule],
   controllers: [EmrBcController , EventsController],
   providers: [EmrBcService],
 })

@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 
 import { Repository } from 'typeorm';
 
-import { CreateMedicalRecordDto } from './dto/create-medical-record.dto';
+import { CreateMedicalRecordDTO } from './dto/create-medical-record.dto';
 import { MedicalRecordEntity } from './entities/medical-record.entity';
 
 import { ClientProxy } from '@nestjs/microservices';
@@ -19,13 +19,14 @@ export class MedicalRecordsService {
     private client: ClientProxy,
   ) { }
 
-  async create(createMedicalRecordDto: CreateMedicalRecordDto) {
+  async create(createMedicalRecordDTO: CreateMedicalRecordDTO) {
     const record = this.medicalRecordRepository.create(
-      createMedicalRecordDto,
+      createMedicalRecordDTO,
     );
 
+    
     const existing = await this.medicalRecordRepository.findOne({
-      where: { visitId: createMedicalRecordDto.visitId },
+      where: { visit_id: createMedicalRecordDTO.visit_id },
     });
 
     if (existing) {
@@ -35,8 +36,9 @@ export class MedicalRecordsService {
     const savedRecord = await this.medicalRecordRepository.save(record);
     
     await this.client.emit('treatment.completed', {
-        visitId: savedRecord.visitId,
+        visitId: savedRecord.visit_id,
         recordId: savedRecord.id,
+        treatmentCost: savedRecord.treatment_cost,
       });
     console.log('EMIT treatment.completed');
 

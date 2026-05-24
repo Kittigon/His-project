@@ -1,6 +1,6 @@
 import { IsUUID } from 'class-validator';
 
-export class CreateVisitDto {
+export class CreateVisitDTO {
     @IsUUID()
-    patientId !: string;
+    patient_id!: string;
 }

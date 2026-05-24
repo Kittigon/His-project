@@ -10,7 +10,7 @@ import {
 
 import { InvoicesService } from './invoices.service';
 
-import { CreateInvoiceDto } from './dto/create-invoice.dto';
+import { CreateInvoiceDTO } from './dto/create-invoice.dto';
 
 @Controller('invoices')
 export class InvoicesController {
@@ -21,11 +21,11 @@ export class InvoicesController {
   @Post()
   create(
     @Body()
-    createInvoiceDto: CreateInvoiceDto,
+    createInvoiceDTO: CreateInvoiceDTO,
   ) {
     return this.invoicesService.createInvoice(
-      createInvoiceDto.visitId,
-      createInvoiceDto.totalAmount,
+      createInvoiceDTO.visit_id,
+      createInvoiceDTO.total_amount,
     );
   }
 

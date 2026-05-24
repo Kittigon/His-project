@@ -22,4 +22,4 @@ import { getRmqConfig } from 'apps/config/rmq.config';
   controllers: [MedicalRecordsController],
   providers: [MedicalRecordsService],
 })
-export class MedicalRecordsModule { }
+export class MedicalRecordModule { }

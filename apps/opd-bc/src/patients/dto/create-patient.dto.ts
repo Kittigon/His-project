@@ -1,15 +1,15 @@
 import { IsNotEmpty } from 'class-validator';
 
-export class CreatePatientDto {
+export class CreatePatientDTO {
     @IsNotEmpty()
     hn!: string;
 
     @IsNotEmpty()
-    firstName!: string;
+    first_name!: string;
 
     @IsNotEmpty()
-    lastName!: string;
+    last_name!: string;
 
     @IsNotEmpty()
-    idCard!: string;
+    id_card!: string;
 }

@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 
 import { Repository } from 'typeorm';
 
-import { CreateVisitDto } from './dto/create-visit.dto';
+import { CreateVisitDTO } from './dto/create-visit.dto';
 import { VisitEntity, VisitStatus } from './entities/visit.entity';
 
 import { ClientProxy } from '@nestjs/microservices';
@@ -19,10 +19,10 @@ export class VisitsService {
     private client: ClientProxy,
   ) { }
 
-  async create(createVisitDto: CreateVisitDto) {
+  async create(createVisitDTO: CreateVisitDTO) {
 
     const visit = this.visitRepository.create({
-      ...createVisitDto,
+      ...createVisitDTO,
       status: VisitStatus.OPEN,
     });
 
@@ -30,7 +30,7 @@ export class VisitsService {
 
     await this.client.emit('visit.created', {
       visitId: savedVisit.id,
-      patientId: savedVisit.patientId,
+      patientId: savedVisit.patient_id,
       timestamp: new Date(),
     });
 

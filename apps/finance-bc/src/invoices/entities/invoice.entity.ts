@@ -2,6 +2,7 @@ import {
     Entity,
     PrimaryGeneratedColumn,
     Column,
+    Index,
 } from 'typeorm';
 
 export enum InvoiceStatus {
@@ -9,23 +10,24 @@ export enum InvoiceStatus {
     PAID = 'PAID',
 }
 
-@Entity('invoice')
+@Entity('invoices')
+@Index('uq_invoices_visit_id', ['visit_id'], { unique: true })
 export class InvoiceEntity {
     @PrimaryGeneratedColumn('uuid')
-    id !: string;
+    id!: string;
 
-    @Column({unique: true})
-    visitId !: string;
+    @Column()
+    visit_id!: string;
 
     @Column({
         type: 'decimal',
     })
-    totalAmount !: number;
+    total_amount!: number;
 
     @Column({
         type: 'enum',
         enum: InvoiceStatus,
         default: InvoiceStatus.PENDING,
     })
-    status !: InvoiceStatus;
+    status!: InvoiceStatus;
 }

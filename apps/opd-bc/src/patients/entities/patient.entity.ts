@@ -1,19 +1,20 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, Index } from 'typeorm';
 
-@Entity('patient')
+@Entity('patients')
+@Index('uq_patients_hn', ['hn'], { unique: true })
 export class PatientEntity {
     @PrimaryGeneratedColumn('uuid')
-    id !: string;
-
-    @Column({ unique: true })
-    hn !: string;
+    id!: string;
 
     @Column()
-    firstName !: string;
+    hn!: string;
 
     @Column()
-    lastName !: string;
+    first_name!: string;
 
     @Column()
-    idCard !: string;
+    last_name!: string;
+
+    @Column()
+    id_card!: string;
 }
