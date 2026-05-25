@@ -1,0 +1,351 @@
+{
+  "info": {
+    "name": "HIS Project",
+    "_postman_id": "b2f3d2c9-1f2d-4f0a-a5f4-7f7b5cf1d001",
+    "description": "Postman collection for the HIS microservices.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "OPD Service",
+      "item": [
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hn\": \"HN001\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"id_card\": \"1234567890123\"\n}"
+            },
+            "url": {
+              "raw": "{{opd_base_url}}/patients",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Patients",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{opd_base_url}}/patients",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Patient By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{opd_base_url}}/patients/{{patient_id}}",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "patients",
+                "{{patient_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hn\": \"HN002\",\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"id_card\": \"1234567890123\"\n}"
+            },
+            "url": {
+              "raw": "{{opd_base_url}}/patients/{{patient_id}}",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "patients",
+                "{{patient_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{opd_base_url}}/patients/{{patient_id}}",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "patients",
+                "{{patient_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Visit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"550e8400-e29b-41d4-a716-446655440000\"\n}"
+            },
+            "url": {
+              "raw": "{{opd_base_url}}/visits",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "visits"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Visits",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{opd_base_url}}/visits",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "visits"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Visit By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{opd_base_url}}/visits/{{visit_id}}",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "visits",
+                "{{visit_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Close Visit",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{opd_base_url}}/visits/{{visit_id}}/close",
+              "host": [
+                "{{opd_base_url}}"
+              ],
+              "path": [
+                "visits",
+                "{{visit_id}}",
+                "close"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "EMR Service",
+      "item": [
+        {
+          "name": "Create Medical Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"diagnosis\": \"Acute pharyngitis\",\n  \"treatment_note\": \"Prescribed antibiotics and rest\",\n  \"doctor_id\": \"DR123\",\n  \"treatment_cost\": 350.5\n}"
+            },
+            "url": {
+              "raw": "{{emr_base_url}}/medical-records",
+              "host": [
+                "{{emr_base_url}}"
+              ],
+              "path": [
+                "medical-records"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Medical Records",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{emr_base_url}}/medical-records",
+              "host": [
+                "{{emr_base_url}}"
+              ],
+              "path": [
+                "medical-records"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Finance Service",
+      "item": [
+        {
+          "name": "Create Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visit_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"total_amount\": 1500.75\n}"
+            },
+            "url": {
+              "raw": "{{finance_base_url}}/invoices",
+              "host": [
+                "{{finance_base_url}}"
+              ],
+              "path": [
+                "invoices"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Invoices",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{finance_base_url}}/invoices",
+              "host": [
+                "{{finance_base_url}}"
+              ],
+              "path": [
+                "invoices"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Invoice By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{finance_base_url}}/invoices/{{invoice_id}}",
+              "host": [
+                "{{finance_base_url}}"
+              ],
+              "path": [
+                "invoices",
+                "{{invoice_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pay Invoice",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{finance_base_url}}/invoices/{{invoice_id}}/pay",
+              "host": [
+                "{{finance_base_url}}"
+              ],
+              "path": [
+                "invoices",
+                "{{invoice_id}}",
+                "pay"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Invoice",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{finance_base_url}}/invoices/{{invoice_id}}",
+              "host": [
+                "{{finance_base_url}}"
+              ],
+              "path": [
+                "invoices",
+                "{{invoice_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "opd_base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "emr_base_url",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "finance_base_url",
+      "value": "http://localhost:3002"
+    },
+    {
+      "key": "patient_id",
+      "value": ""
+    },
+    {
+      "key": "visit_id",
+      "value": ""
+    },
+    {
+      "key": "invoice_id",
+      "value": ""
+    }
+  ]
+}
